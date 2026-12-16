@@ -73,6 +73,8 @@ For GitHub, supply `E2E_MCP_GITHUB_` variables ending in `KEY`, `SERVER_ID`, `AL
 
 For Notion, supply `E2E_MCP_NOTION_` variables ending in `KEY`, `SERVER_ID`, `ALIAS`, `PAGE_ID`, and `PARAGRAPH_MARKER`. Use a lowercase page ID and seed one plain-text body paragraph with the marker. Keep the marker out of the title and request. The `notion-fetch` name, `id` argument, and text envelope still need verification in the approved sandbox.
 
+For Atlassian Rovo, supply `E2E_MCP_ATLASSIAN_` variables ending in `KEY`, `SERVER_ID`, `ALIAS`, `CLOUD_ID`, `ISSUE_KEY`, and `SUMMARY_MARKER`. Use the sandbox's lowercase cloud ID UUID, as `getAccessibleAtlassianResources` returns it, for `CLOUD_ID`. The test proves the site from the `/ex/jira/<cloud ID>/` segment of the returned `self` URL and fails when that URL is missing, is not an `api.atlassian.com` issue URL, or names another cloud. Seed the marker as the issue summary. A live Rovo MCP v1 read on 2026-12-16 confirmed the `getJiraIssue` name, the `cloudId` and `issueIdOrKey` arguments, and one JSON text result with `key`, `fields.summary`, and an `api.atlassian.com` `self` URL and no site-hosted URL.
+
 Run `pytest tests/e2e/mcp -m mcp_hosted --reruns 0` with every hosted fixture configured. A matching read proves gateway delivery. Fresh consent and upstream execution need separate observations.
 
 ## Codex compatibility table
